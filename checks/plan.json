@@ -1,0 +1,15 @@
+{
+  "description": "Apply a small schema to a fresh branch and check the result.",
+  "steps": [
+    {"id": "migrate", "kind": "migration", "sql": "001_migration.sql",
+     "description": "Create a table with a CHECK constraint and seed three rows."},
+    {"id": "row_totals", "kind": "assert", "sql": "assert_row_totals.sql",
+     "expect": [["3", "17"]],
+     "description": "Three rows with quantities summing to 17."},
+    {"id": "check_constraint", "kind": "assert", "sql": "assert_constraint.sql",
+     "expect": [["receipt_demo_items_qty_check", "CHECK ((qty >= 0))"]],
+     "description": "The non-negative quantity constraint exists."},
+    {"id": "server_version", "kind": "observe", "sql": "observe_server_version.sql",
+     "description": "Record the Postgres major version the branch ran."}
+  ]
+}

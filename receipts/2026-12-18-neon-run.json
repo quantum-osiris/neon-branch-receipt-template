@@ -1,0 +1,121 @@
+{
+  "format": "neon-branch-receipt/v1",
+  "body": {
+    "receipt_id": "0753cb3a-f1f4-4d09-a8e6-633400e40e02",
+    "template_version": "0.1.0",
+    "executor": {
+      "name": "claude-neon-mcp",
+      "note": "Branch create and delete were sent by an MCP client to the Neon API using the request bodies this template builds; SQL ran through the Neon MCP run_sql tools. Step times are the recorder's clock around each call and are approximate. psycopg and the template's HTTP client were not used for this run. The Neon project id was replaced with 'redacted' before signing; all other values are as observed."
+    },
+    "neon": {
+      "project_id": "redacted",
+      "branch_id": "br-silent-base-avsgv919",
+      "branch_name": "receipt-check-20261218T200909Z",
+      "parent_branch_id": "br-winter-thunder-av3n0qga",
+      "parent_lsn": "0/1C058F8",
+      "branch_created_at": "2026-12-18T20:09:40Z",
+      "branch_expires_at": "2026-12-18T20:39:09Z",
+      "endpoint_ids": [
+        "ep-super-cell-avhg7i2i"
+      ]
+    },
+    "plan": {
+      "plan_sha256": "fc97140c11f12bb4fb4f834491fb2303676ead264d40bab3da16fa36cff59b73",
+      "steps": [
+        {
+          "id": "migrate",
+          "kind": "migration",
+          "sql_sha256": "8b57ddb934fbc528b79ff1fdc08057a82b8aff47bed1bfe8b458074670f0bdd9"
+        },
+        {
+          "id": "row_totals",
+          "kind": "assert",
+          "sql_sha256": "6271091670198836e7ed6b30a322a1744c6b664e5770607500dc66b2cf7fe4e2"
+        },
+        {
+          "id": "check_constraint",
+          "kind": "assert",
+          "sql_sha256": "ee3e4992be9ad7597041199c879dad04d0e972a5213c3baa02974a1ad57b7ec7"
+        },
+        {
+          "id": "server_version",
+          "kind": "observe",
+          "sql_sha256": "a8d3534230e27dc5987a31fb0c698d50886eaf3daee1992f31dc29edc65e811f"
+        }
+      ]
+    },
+    "results": [
+      {
+        "id": "migrate",
+        "kind": "migration",
+        "sql_sha256": "8b57ddb934fbc528b79ff1fdc08057a82b8aff47bed1bfe8b458074670f0bdd9",
+        "ok": true,
+        "started_at": "2026-12-18T20:09:56.506507Z",
+        "finished_at": "2026-12-18T20:09:57.228413Z"
+      },
+      {
+        "id": "row_totals",
+        "kind": "assert",
+        "sql_sha256": "6271091670198836e7ed6b30a322a1744c6b664e5770607500dc66b2cf7fe4e2",
+        "rows": [
+          [
+            "3",
+            "17"
+          ]
+        ],
+        "rows_sha256": "8aa0747d8203876e28a130372b0af3f3e0a51340d6b23a0832b0f41f1996eacd",
+        "expect_sha256": "8aa0747d8203876e28a130372b0af3f3e0a51340d6b23a0832b0f41f1996eacd",
+        "ok": true,
+        "started_at": "2026-12-18T20:09:57.228413Z",
+        "finished_at": "2026-12-18T20:10:04.914531Z"
+      },
+      {
+        "id": "check_constraint",
+        "kind": "assert",
+        "sql_sha256": "ee3e4992be9ad7597041199c879dad04d0e972a5213c3baa02974a1ad57b7ec7",
+        "rows": [
+          [
+            "receipt_demo_items_qty_check",
+            "CHECK ((qty >= 0))"
+          ]
+        ],
+        "rows_sha256": "1b97d84d2b2bc706f2115098ffd60f85a6f54235b017b1cbc7185eac306f0034",
+        "expect_sha256": "1b97d84d2b2bc706f2115098ffd60f85a6f54235b017b1cbc7185eac306f0034",
+        "ok": true,
+        "started_at": "2026-12-18T20:10:04.914531Z",
+        "finished_at": "2026-12-18T20:10:10.014887Z"
+      },
+      {
+        "id": "server_version",
+        "kind": "observe",
+        "sql_sha256": "a8d3534230e27dc5987a31fb0c698d50886eaf3daee1992f31dc29edc65e811f",
+        "rows": [
+          [
+            "18"
+          ]
+        ],
+        "rows_sha256": "5e7fe5a0e163548aa38f823b9c80428842cd448d903b6b43ac0c5e809a55661e",
+        "ok": true,
+        "started_at": "2026-12-18T20:10:10.014887Z",
+        "finished_at": "2026-12-18T20:10:14.842855Z"
+      }
+    ],
+    "teardown": {
+      "delete_requested_at": "2026-12-18T20:10:22.687384Z",
+      "method": "Neon API DELETE branch, delete_timeline operation finished, then GET branch",
+      "observed_after_delete": "GET /projects/{project_id}/branches/br-silent-base-avsgv919 returned HTTP 404 branch not found",
+      "checked_at": "2026-12-18T20:10:31.683741Z",
+      "ok": true
+    },
+    "outcome": "pass",
+    "started_at": "2026-12-18T20:09:09.350712Z",
+    "finished_at": "2026-12-18T20:10:31.683741Z"
+  },
+  "signature": {
+    "alg": "ed25519",
+    "key_id": "c469fc0fd966f9752143740495e27f44d5ab4126024a63d2f58c762fb5bc2e84",
+    "public_key_hint": "61873fb52153f904923f74d3000d6fdfe4831b57ab4671639db6642dc5d39ba3",
+    "body_sha256": "0a3cdb0ff9785feb523c9f65ecd40511487496bd6c4a89883eedce9773c2e4ce",
+    "value": "R0qK4Jybu_9dezfDWniEHbgNP6e62K7cAZwUO4q4loc2yQBhRQmbfRVKXihcud2L9rHCrvs8gyung8wgK1JHDg"
+  }
+}
